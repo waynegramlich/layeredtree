@@ -36,10 +36,35 @@ How Claude Works Here; the rules `R.ldr2`, `R.ltr`.
   broken; the pages in Chromium (headless).  Not yet tried: the user's
   own Firefox, and Windows.  The new code mutation-checked; what
   survives changes nothing a reader sees.
+* NEXT, decided by the user 2026-12-19 (#y49), not begun: drop the
+  committed `.html` files (122 in git), written beside each `.md`; the
+  GUI's port makes HTML as a page is read.  Audit first (the Refactors
+  rules).  What it touches:
+  * `docs_html.py`: `generate()`, `shop_html()` and `refresh_shop()`
+    (called by `gui/app.py` at start) write them; `refreshed()` tells a
+    generated tree by its `README.html`: it needs another sign.  Keep
+    `to_html()`, `navigation()`, `reading_order()` and `PAGE`
+    (`doc_server` uses them), `SUMMARY.md`, the tables of contents and
+    the drawings.
+  * The stale `.html` issue (`checks`, `easycadcam`'s `shop_checks.py`,
+    the guide's `trees.md`), `doc_check`'s names, the
+    `hide_bookkeeping` filters, both `pyproject.toml` (package data),
+    both `.gitattributes`, the `pre-commit` hook's and `documents`
+    workflow's words, `R.ldr2` (Readers, Sources, Structure), and both
+    parts' tests.
+  * The frozen guides' `.html` go too, which ends #w70 and
+    `easycadcam`'s `test_up_to_date` failure.  `plot.py`'s and
+    `demo.py`'s HTML (the tool path viewer) is something else: keep.
+  * Check for `.html` in users' own shops, written by earlier runs:
+    ask the user before deleting any.
+* #y37, the user: the documentation's infrastructure first; writing a
+  lot of it starts soon.  So "What are layered trees?" stays outside
+  the guide until the user writes; ask again then.
+* For the user's tour: [Open in Browser] in their own Firefox, clicking
+  from EZ's front page to LT's guide and back; a page edited, saved and
+  reloaded.  Offered: a link back to the front page on every page (now
+  only the browser's Back).
 * Open:
-  * #y49 are the committed `.html` files still needed?  Their only use
-    is now reading without the GUI; Claude recommends dropping them
-    (and #w70 with them).
   * At the split, `easycadcam`'s own repository has no `layeredtree/`
     at its top: its filter must be run another way (`python3 -m
     easycadcam ...`).
