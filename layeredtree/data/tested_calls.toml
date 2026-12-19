@@ -52,6 +52,7 @@ calls = [
     "layeredtree.gui.window_exposed.notes_row",
     "layeredtree.gui.window_exposed.observed",
     "layeredtree.gui.window_exposed.open_machine",
+    "layeredtree.gui.window_exposed.page_make",
     "layeredtree.gui.window_exposed.page_mouse",
     "layeredtree.gui.window_exposed.page_select",
     "layeredtree.gui.window_exposed.panel_button",

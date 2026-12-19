@@ -808,6 +808,25 @@ def preview_link(href: str, window_number: int = 0) -> dict[str, object]:
     }
 
 
+# Function `page_make()`:
+@exposed.changes
+def page_make(path: str, window_number: int = 0) -> str:
+    """Make a page that a link names and that is not there yet, with
+    only its title, and show it in the Preview, as [Make This Page]
+    does (`T.d~3` #y55).
+
+    Arguments:
+    * `path` (`str`): The page's file, absolute.
+    * `window_number` (`int`): The window, from 0.
+
+    Returns:
+    * (`str`): The message line's words after it.
+    """
+    top: window.Window = _window(window_number)
+    top.make_missing_page(path)
+    return top.model.latest().text
+
+
 # Function `preview_images()`:
 @exposed.reads
 def preview_images(window_number: int = 0) -> list[dict[str, object]]:

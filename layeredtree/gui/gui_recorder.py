@@ -106,6 +106,7 @@ class Call(StrEnum):
     NODE_TO_DESKTOP = "node_to_desktop"
     NODE_TO_TABS = "node_to_tabs"
     OBSERVED = "observed"
+    PAGE_MAKE = "page_make"
     PAGE_MOUSE = "page_mouse"
     PREVIEW_TOGGLE = "preview_toggle"
     PREVIEW_BACK = "preview_back"

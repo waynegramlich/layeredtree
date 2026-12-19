@@ -51,6 +51,7 @@ from .. import (
     filters,
     identity,
     launches,
+    missing_pages,
 )
 from ..doc_editor import (
     BUILT_IN,
@@ -256,6 +257,7 @@ from PySide6.QtWidgets import (  # noqa: E402
     QLabel,
     QLayout,
     QLineEdit,
+    QMessageBox,
     QPushButton,
     QSplitter,
     QSplitterHandle,
@@ -271,6 +273,9 @@ from PySide6.QtWidgets import (  # noqa: E402
 
 # The top line's button that closes the program (#114, #156).
 EXIT: str = "Exit"
+
+# The button that makes the page a link names (`T.d~3` #y55).
+MAKE_PAGE: str = "Make This Page"
 
 # [Stop All]'s room beyond its text, in pixels: twice its running
 # look's padding (10) and border (3), and a little more.
@@ -1686,6 +1691,7 @@ class Window(QWidget):
         tab's; [Edit: KIND] opens a drawing's source in a tab beside
         it (#o65a, #o78)."""
         self.view_history: ViewHistory = ViewHistory()
+        self.page_offer: QMessageBox | None = None
         self.stepping: bool = False
         page_bar: PreviewPane = self.preview_pane
         page_bar.back.clicked.connect(self.preview_back)
@@ -1768,8 +1774,9 @@ class Window(QWidget):
         """Follow a link clicked in the Preview (`T.ge~4` #o28): a page
         that is a node's is shown as a click on that node would show
         it, the node selected in the tree; one that is no node's is
-        shown all the same, the top line saying so; a web page opens
-        in the browser.
+        shown all the same, the top line saying so; one not there is
+        said, and offered to be made (`T.d~3` #y55), the page read
+        staying; a web page opens in the browser.
 
         Arguments:
         * `href` (`str`): The link, resolved against the page.
@@ -1783,6 +1790,9 @@ class Window(QWidget):
 
         # A page: its node's, shown and selected; else the page alone.
         page: Path = Path(url.toLocalFile()).resolve()
+        if not page.exists():
+            self.page_missing(page)
+            return
         node: str = self.page_node(page)
         if not node:
             self.preview.show_page(page)
@@ -1795,6 +1805,80 @@ class Window(QWidget):
             self.tree.scrollToItem(item)
         if url.fragment():
             self.preview.page.scrollToAnchor(url.fragment())
+
+    def page_missing(self, page: Path) -> None:
+        """Say that a link's page is not there, and, where it may be
+        made, offer to, inside the Preview (`T.d~3` #y55).
+
+        Arguments:
+        * `page` (`Path`): The page, resolved.
+        """
+        self.close_page_offer()
+        reading: Path = Path(self.preview.page.page.toLocalFile())
+        words: str = missing_pages.page_words(page, reading)
+        self.model.say(f"There is no page {words}.", problem=True)
+        if missing_pages.make_problem(page):
+            return
+
+        # Not waited for: MCP and a replay make the page by its call.
+        offer: QMessageBox = QMessageBox(self.preview)
+        offer.setText(f"<b>There is no page {html.escape(words)}</b>")
+        offer.setInformativeText(
+            "Make it here, with only its title, to be written with [Edit]?"
+        )
+        make: QPushButton = offer.addButton(
+            MAKE_PAGE, QMessageBox.ButtonRole.AcceptRole
+        )
+        offer.addButton(QMessageBox.StandardButton.Cancel)
+        make.clicked.connect(
+            functools.partial(self.make_missing_page, str(page))
+        )
+        offer.finished.connect(self.forget_page_offer)
+        self.page_offer = offer
+        prompt.show_in(self.preview, offer)
+
+    def forget_page_offer(self, _result: int) -> None:
+        """Forget the offer to make a page, answered (`T.d~3` #y55).
+
+        Arguments:
+        * `_result` (`int`): Qt's, unused.
+        """
+        self.page_offer = None
+
+    def close_page_offer(self) -> None:
+        """Close the offer to make a page, if it is still open."""
+        if self.page_offer is not None:
+            self.page_offer.reject()
+
+    @recorded(Call.PAGE_MAKE)
+    def make_missing_page(self, path: str, _checked: bool = False) -> None:
+        """Make the page a link names, with only its title, and show it
+        in the Preview; [Undo] takes it away (`T.d~3` #y55; MCP's
+        `page_make`).
+
+        Arguments:
+        * `path` (`str`): The page.
+        * `_checked` (`bool`): Qt's, unused.
+        """
+        page: Path = Path(path).resolve()
+        why: str = missing_pages.make_problem(page)
+        if why:
+            self.model.say(f"Not made: {page.name}: {why}.", problem=True)
+            return
+        self.close_page_offer()
+        try:
+            with self.model.history.action(f"made {page.name}") as action:
+                action.touch(page)
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text(
+                    missing_pages.first_text(page), encoding="utf-8"
+                )
+        except OSError as error:
+            self.model.say(f"Not made: {error}", problem=True)
+            return
+        self.model.reload_tree()
+        self.preview_link(QUrl.fromLocalFile(str(page)).toString())
+        self.model.say(f"Made {page.name}; [Edit] writes it.")
 
     def page_node(self, page: Path) -> str:
         """Return the node of this window's tree whose page is a file,
@@ -3213,7 +3297,12 @@ class Window(QWidget):
                 }
             case Call.NODE_TO_TABS:
                 return {"path": node, "at": args[1], "window_number": number}
-            case Call.NODE_TO_DESKTOP | Call.SELECT | Call.DOC_PAGE:
+            case (
+                Call.NODE_TO_DESKTOP
+                | Call.SELECT
+                | Call.DOC_PAGE
+                | Call.PAGE_MAKE
+            ):
                 return {"path": node, "window_number": number}
             case (
                 Call.PANEL_TAB
