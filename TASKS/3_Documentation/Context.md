@@ -9,68 +9,61 @@ Issue numbers: this side's counter, `TASKS/Issue_Counter.md`.  How
 Claude works here: `T.g~1`'s `Context.md` (closed, still read),
 How Claude Works Here; the rules `R.ldr2`, `R.ltr`.
 
-## Resume Here: Links Between Sources (2026-12-19)
+## Resume Here (squeezed 2026-12-19, before the user's `/clear`)
 
-* The user's round #S1-#S9 (agreed 2026-12-19, commits `f57b52b` to
-  the end of the day's): a page writes `[views](/LT/using/views.md)`;
-  `LT` is named in its source's `SOURCE.toml` (`url`, `[neighbors]`,
-  format 1.2).  Short in one's files, the published address in git (a
-  git filter).  [Open in Browser] opens the page on a port of the GUI
-  (EZ 8770, the example 8771, else any free one).  The rules: `R.ldr2`,
-  "Links Between Sources"; for writers: the guide's `trees.md`.
-* Where the code is: `neighbor_links.py` (the two forms, no identity),
-  `neighbor_pages.py` (where a link leads here), `doc_server.py` (the
-  port; `show()` from `App.serve_sources()`), `link_filter.py` (the
-  filter, `check`, `shorten`), `doc_check.broken()`,
-  `gui/doc_viewer.py` (`here()`, `BrowseButton`).  `doc_browser.py` is
-  gone.
-* Decided by the user: the GUI's port (#y34), no full addresses written
-  by hand, reading in a browser only while the GUI runs.  Chosen by
-  Claude, to be confirmed: `/LT/` is the top of the guide, so EZ's
-  front page links to the guide's first page, not to "What are layered
-  trees?" (#y36, #y37); notes are never served (#y38); a fixed port
-  (#y40); no `serve_docs` command (#y41).  Replaced by what was built:
-  #y35, #y42-#y48.
-* Checked 2026-12-19: every group and release check of both parts (only
-  #w70, #q46 and `lcnc` as before); EZ's 29 addresses followed, none
-  broken; the pages in Chromium (headless).  Not yet tried: the user's
-  own Firefox, and Windows.  The new code mutation-checked; what
-  survives changes nothing a reader sees.
-* NEXT, decided by the user 2026-12-19 (#y49), not begun: drop the
-  committed `.html` files (122 in git), written beside each `.md`; the
-  GUI's port makes HTML as a page is read.  Audit first (the Refactors
-  rules).  What it touches:
-  * `docs_html.py`: `generate()`, `shop_html()` and `refresh_shop()`
-    (called by `gui/app.py` at start) write them; `refreshed()` tells a
-    generated tree by its `README.html`: it needs another sign.  Keep
-    `to_html()`, `navigation()`, `reading_order()` and `PAGE`
-    (`doc_server` uses them), `SUMMARY.md`, the tables of contents and
-    the drawings.
-  * The stale `.html` issue (`checks`, `easycadcam`'s `shop_checks.py`,
-    the guide's `trees.md`), `doc_check`'s names, the
-    `hide_bookkeeping` filters, both `pyproject.toml` (package data),
-    both `.gitattributes`, the `pre-commit` hook's and `documents`
-    workflow's words, `R.ldr2` (Readers, Sources, Structure), and both
-    parts' tests.
-  * The frozen guides' `.html` go too, which ends #w70 and
-    `easycadcam`'s `test_up_to_date` failure.  `plot.py`'s and
-    `demo.py`'s HTML (the tool path viewer) is something else: keep.
-  * Check for `.html` in users' own shops, written by earlier runs:
-    ask the user before deleting any.
-* #y37, the user: the documentation's infrastructure first; writing a
-  lot of it starts soon.  So "What are layered trees?" stays outside
-  the guide until the user writes; ask again then.
-* For the user's tour: [Open in Browser] in their own Firefox, clicking
-  from EZ's front page to LT's guide and back; a page edited, saved and
-  reloaded.  Offered: a link back to the front page on every page (now
-  only the browser's Back).
-* Open:
-  * At the split, `easycadcam`'s own repository has no `layeredtree/`
-    at its top: its filter must be run another way (`python3 -m
-    easycadcam ...`).
-  * Copies made by the old button in `~/easycadcam/pages/` and
-    `~/tree_example/pages/` are no longer used; the user may delete
-    them.
+The text before this squeeze: `hg cat -r 5345a3a7cf56
+TASKS/3_Documentation/Context.md`.
+
+* The user is busy elsewhere and resumes later.  They are writing the
+  front page (#y53), and fix the GUI's rough edges as they meet them.
+  It is committed half written, at their word ("commit what we have
+  now"): it stops at "Every window has", the sources' text stands
+  under Window Tabs, [Views Tab] is there twice, and `guide/windows.md`
+  is not made yet.  The tabs' own pages say only "More text here."
+* #y57, open: twice the user edited the top `README.md`, the generated
+  copy, instead of `layeredtree/README.md`; `docs_html` would have
+  lost it.  Compare the two before running it.  Asked: how did they
+  open it (the GUI, or Emacs)?  Then make the mistake impossible.
+* #y54, open: an editor list by name in [Preferences] (Emacs, Vim, VS
+  Code, `$EDITOR`, "Other..." with the raw command, [Try It]); [Edit]
+  with none chosen asks in its tab, with [Open Preferences] (then
+  opens the wanted page) and [Raw Text for Now].  The user likes a
+  prompt leading to [Preferences]; Claude's details are not confirmed.
+  Code: `doc_editor.choices()`, `window.py` `choose_editor()`,
+  `edit_page()`, `make_preferences()`, `set_preference()`.
+* Tab order: the user struggles between the logical order (Sources,
+  Views, Tree) and the most used.  Claude recommends the GUI in order
+  of use (as built, #y51), the page in the logical order, with a
+  sentence saying so.  Also offered: the page says "single merged
+  tree", but each source is its own branch; a link to the guide, as
+  the front page has no list now.
+* Done 2026-12-19 (the commits say how): links between sources
+  (#S1-#S9, from `f57b52b`); #y49 no `.html` beside a `.md`; #y50-#y52
+  the first run's window (`Window.first_look()`); #y55 a link to a
+  missing page says so, with [Make This Page] (`missing_pages.py`);
+  #y56 `front_list = false`, no contents list in the front page;
+  letters #p, #r, #t, #v, #x from `easycadcam`; `~/easycadcam/pages/`
+  deleted.
+* Not done: mutation checks of #y49-#y56; the release checks on them
+  (the next daily run; a front page link to a missing page stops the
+  release's dry run).
+* Links between sources, where the code is: `neighbor_links.py`,
+  `neighbor_pages.py`, `doc_server.py` (the port; `show()` from
+  `App.serve_sources()`), `link_filter.py`, `doc_check.broken()`,
+  `gui/doc_viewer.py` (`here()`, `BrowseButton`).  EZ's port 8770, the
+  example's 8771, else any free one (#y34).
+* Chosen by Claude, to be confirmed: `/LT/` is the top of the guide,
+  so EZ's front page links to the guide's first page, not to "What are
+  layered trees?" (#y36, #y37: ask again now that the user writes);
+  notes are never served (#y38); a fixed port (#y40); no `serve_docs`
+  command (#y41).
+* For the user's tour: [Open in Browser] in their own Firefox, from
+  EZ's front page to LT's guide and back; a page edited, saved and
+  reloaded.  Offered: a link back to the front page on every page.
+  Not tried: Windows.
+* At the split, `easycadcam`'s own repository has no `layeredtree/` at
+  its top: its links filter must be run another way (`python3 -m
+  easycadcam ...`).
 
 ## Before That (squeezed 2026-12-18 19:25)
 
@@ -135,9 +128,9 @@ How Claude Works Here; the rules `R.ldr2`, `R.ltr`.
 * Notes: Markdown, shown after their paragraph between `***` lines,
   never written into the page; one blue (`#3a78e0`); followed layers
   in their colours, "Note (NAME):".
-* Pages: a `README.md` per node, links only down; `.md` the source,
-  `.html` generated and committed (`python3 -m easycadcam
-  docs_html`, the `pre-commit` hook); a text rename inside a
+* Pages: a `README.md` per node, links only down; only `.md` is
+  kept (#y49); `SUMMARY.md` and the contents lists are generated
+  (`docs_html`, the `pre-commit` hook); a text rename inside a
   generated table of contents breaks its fingerprint
   (`doc_contents.fingerprint()`): recompute it.  The example shop's
   pages drafted by Claude 2026-12-07 ("good enough", the user).

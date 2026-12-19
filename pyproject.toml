@@ -70,7 +70,7 @@ namespaces = true
 
 # The files beside the code, and every page and drawing.
 [tool.setuptools.package-data]
-"*" = ["*.toml", "*.md", "*.html", "*.svg"]
+"*" = ["*.toml", "*.md", "*.svg"]
 
 [tool.setuptools.dynamic]
 version = { attr = "layeredtree.version.__version__" }

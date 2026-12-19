@@ -66,7 +66,7 @@ goes away.
 *easycadcam*'s windows work much like a web browser's.  Each window has
 a row of tabs, and under it the views of the tabs that are open.
 * **The Workspace tab** is every window's first tab, its sub-tabs
-  [Sources] [Views] [Tree] [Preferences]; [Tree] holds the tree of
+  [Tree] [Sources] [Views] [Preferences]; [Tree] holds the tree of
   shops and documents.  Click a node to open its tab, or to go to its
   tab if it already has one (a node has at most one tab, in one
   window).

@@ -20,6 +20,7 @@ layers = "using/trees.md"
 [contents]
 enable = true
 missing_only = true
+front_list = false
 nag_unlinked = true
 nag_missing_readme = true
 nag_stub = true

@@ -69,11 +69,11 @@ class WithPicturesTest(unittest.TestCase):
 
 
 class GenerateTest(unittest.TestCase):
-    """The pass after a save writes the page and its `.html`."""
+    """The pass after a save writes the page and its drawings."""
 
     def test_generated(self) -> None:
-        """A diagram: the page rewritten, its `.html` holding the
-        block, both drawings made (`T.ge~4` #u35); the diagram gone:
+        """A diagram: the page rewritten with the block, both
+        drawings made (`T.ge~4` #u35); the diagram gone:
         the page back as written."""
         with tempfile.TemporaryDirectory() as scratch:
             top: Path = Path(scratch)
@@ -90,9 +90,6 @@ class GenerateTest(unittest.TestCase):
             self.assertIn(BLOCK.split("\n\n", 1)[1], files[page])
             self.assertEqual(files[other], BLOCK)
             self.assertNotIn(plain, files)
-            self.assertIn(
-                'srcset="trees.dark.svg"', files[page.with_suffix(".html")]
-            )
             self.assertIn(top / "trees.dark.svg", files)
             self.assertIn(top / "trees.svg", files)
 

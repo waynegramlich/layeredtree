@@ -182,7 +182,6 @@ class OutlineItemTest(unittest.TestCase):
                 "Drill outline",
                 "drill.kind.toml (declaration)",
                 "drill.mechdraw.svg (drawing)",
-                "README.html (other)",
                 "README (page)",
             ],
         )
@@ -193,7 +192,6 @@ class OutlineItemTest(unittest.TestCase):
             [
                 "Drill (1/8in cobalt)",
                 "Drill (15/64in HSS)",
-                "README.html (other)",
                 "README (document)",
             ],
         )
@@ -201,7 +199,6 @@ class OutlineItemTest(unittest.TestCase):
             [node.label() for node in tools[0].children],
             [
                 "1_8_in_cobalt_jobber_drill.svg (other)",
-                "README.html (other)",
                 "README (document)",
             ],
         )

@@ -14,7 +14,7 @@ from PySide6.QtWidgets import QPushButton
 
 from layeredtree import application, doc_contents
 from layeredtree.doc_editor import BUILT_IN
-from layeredtree.docs_html import TOPS
+from layeredtree.docs_html import GENERATED, TOPS
 from layeredtree.example import TREE
 from layeredtree.exposed.exposed import ExposedError
 from layeredtree.gui import app as gui_app
@@ -195,7 +195,7 @@ class WindowTourTest(ExampleWindow):
             f"# Guide\n\n{doc_contents.START}\n{doc_contents.END}\n",
             encoding="utf-8",
         )
-        (guide / "README.html").write_text("", encoding="utf-8")
+        (guide / "SUMMARY.md").write_text(GENERATED, encoding="utf-8")
         using: Path = guide / "using" / "README.md"
         using.write_text(
             f"# Using\n\n{doc_contents.START}\n{doc_contents.END}\n",

@@ -46,6 +46,7 @@ pages must be.  A key left out is false:
 [contents]
 enable = true              # false: this whole table is off
 missing_only = true        # list only what a page does not link to
+front_list = false         # no list in the package's front page
 nag_unlinked = true        # a child its parent's page never links to
 nag_missing_readme = true  # a directory with pages but no README.md
 nag_stub = true            # a page with a title and nothing else

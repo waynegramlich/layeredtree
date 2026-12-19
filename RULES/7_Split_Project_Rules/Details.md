@@ -63,6 +63,8 @@ When the base's interface must change:
   given out twice.  They go on from the shared counter's letter
   at the split, alternating: here, split at `#l`, the base takes
   `#m`, `#o`, `#q`, ..., the application `#n`, `#p`, `#r`, ....
+  (Since 2026-12-19 the base also takes `#p`, `#r`, `#t`, `#v` and
+  `#x`, after its `#y99`; the application keeps `#n` and `#z`.)
   Numbers already given out keep their meaning.
 * After a series' last single letter come its doubled letters (the
   base `#mm01`, `#oo01`, ...; the application `#nn01`, `#pp01`, ...).

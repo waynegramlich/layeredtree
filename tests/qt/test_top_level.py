@@ -265,7 +265,7 @@ class TopLevelTest(ActingTest):
         for group in ("fruit", "vegetables"):
             shutil.rmtree(self.place / group)
         # The pages and what the program made of them.
-        for page in ("README.md", "README.html", "SUMMARY.md", "SUMMARY.html"):
+        for page in ("README.md", "SUMMARY.md"):
             (self.place / page).unlink(missing_ok=True)
         (self.place / "notes.md~").write_text("x", encoding="utf-8")
         self.top.model.reload_tree()

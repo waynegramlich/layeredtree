@@ -7,11 +7,14 @@ Run alone with `python3 -m unittest tests.qt.test_workspace_tabs`.
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
+from PySide6.QtCore import QRect
 from PySide6.QtWidgets import QTreeWidgetItem, QWidget
 
 from layeredtree.gui import window
 from layeredtree.gui.acting import Acted, ActingTest
+from layeredtree.gui.app import App
 from layeredtree.gui.tree import (
     DIRECTORY,
     LAYERS_PATH,
@@ -55,7 +58,7 @@ class WorkspaceTabsTest(ActingTest):
     def test_tree_first(self) -> None:
         """[Tree] is open at first, its section alone, opened."""
         self.assert_shown(
-            AREA, tabs=["Sources", "Views", "Tree", "Preferences"], open="Tree"
+            AREA, tabs=["Tree", "Sources", "Views", "Preferences"], open="Tree"
         )
         self.assertEqual(self.rows(), [str(TREE_PATH)])
         item: QTreeWidgetItem | None = self.top.tree.item_at_path(TREE_PATH)
@@ -243,13 +246,59 @@ class WorkspaceTabsTest(ActingTest):
         self.assert_shown(AREA, open="Views")
 
     def test_first_sub_tab(self) -> None:
-        """With no layout: [Tree], unless a source is missing or waits
-        for [Follow], then [Sources] (#w80)."""
+        """[Tree] even when a source is missing or waits for [Follow],
+        which the message line then says (#w80, #y51)."""
         self.top.first_sub_tab()
         self.assert_shown(AREA, open="Tree")
+        self.assertNotIn("[Sources]", self.message_shown())
         self.top.model.missing = [Node("gone", DIRECTORY, Path("/gone"))]
         self.top.first_sub_tab()
-        self.assert_shown(AREA, open="Sources")
+        self.assert_shown(AREA, open="Tree")
+        self.assertIn("see [Sources]", self.message_shown())
+
+    def test_first_look(self) -> None:
+        """With no layout kept: half the screen wide and most of it
+        tall, the views equally wide, the keyboard in the tree (#y50,
+        #y51, #y52); a kept layout's size stands."""
+        model: App = self.top.model
+        model.keep_layout = True
+        self.addCleanup(setattr, model, "keep_layout", False)
+        room: QRect = QRect(0, 0, 2000, 1000)
+        screen: mock.Mock = mock.Mock()
+        screen.availableGeometry.return_value = room
+        with (
+            mock.patch.object(self.top, "screen", return_value=screen),
+            mock.patch.object(window, "read_layout", return_value=[]),
+        ):
+            window.restore_layout(self.top)
+            qt_app.process_events()
+            self.assertEqual(
+                (self.top.width(), self.top.height()), (1000, 900)
+            )
+            widths: list[int] = [
+                each for each in self.top.splitter.sizes() if each
+            ]
+            self.assertEqual(len(widths), 2)
+            self.assertLessEqual(abs(widths[0] - widths[1]), 1)
+            self.assertIs(self.top.focusWidget(), self.top.tree)
+
+            # A small screen: never less than a new window's size.
+            screen.availableGeometry.return_value = QRect(0, 0, 800, 500)
+            window.restore_layout(self.top)
+            self.assertEqual(
+                (self.top.width(), self.top.height()),
+                (window.WIDTH, window.HEIGHT),
+            )
+
+        # A layout kept: its own size.
+        kept: dict[str, object] = {
+            **self.top.snapshot(),
+            "width": 900,
+            "height": 600,
+        }
+        with mock.patch.object(window, "read_layout", return_value=[kept]):
+            window.restore_layout(self.top)
+        self.assertEqual((self.top.width(), self.top.height()), (900, 600))
 
     def test_old_layout(self) -> None:
         """An older layout's `(tree)` tab comes back as the workspace
@@ -279,10 +328,10 @@ class WorkspaceTabsTest(ActingTest):
         did: Acted = self.act("workspace_tab_choose", name="Views", on=True)
         self.assertEqual(did.lines(), [f"{AREA}: chosen: [] -> ['Views']"])
         did = self.act("workspace_tab_move", names=["Views"], to=0)
-        self.assertEqual(did.result, "Views, Sources, Tree, Preferences")
+        self.assertEqual(did.result, "Views, Tree, Sources, Preferences")
         self.assert_shown(
             AREA,
-            tabs=["Views", "Sources", "Tree", "Preferences"],
+            tabs=["Views", "Tree", "Sources", "Preferences"],
             chosen=["Views"],
             open="Tree",
         )

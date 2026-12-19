@@ -15,17 +15,17 @@ loads this page itself, and notes and comments call it `R.ldr2`.
   user's own browser, with [Open in Browser] (the GUI serves every
   source, see Links Between Sources); GitHub (the `.md`); PyPI (the
   front page only, its links and images absolute, to the release's
-  tag).  The generated `.html` can be read without the GUI, from
-  `file://` too.
+  tag).  Without the GUI, a page is read on GitHub or as its `.md`.
 * Every page reads sensibly without the GUI, which may do more (play
   tutorials, show machines, search).  A tutorial page says at its top
   that the GUI plays it step by step.
 
 ## Sources
 
-* Only `.md` is written by hand; each `.html` is generated beside it
-  (`docs_html`, the `pre-commit` hook) and committed; a test fails
-  when one is out of date.
+* Only `.md` is written by hand, and no `.html` is kept: the GUI makes
+  a page HTML as a browser reads it.  What is generated (`docs_html`,
+  the `pre-commit` hook; see Structure) is committed; a test fails
+  when any of it is out of date.
 * CommonMark plus tables; images our own `.svg`; HTML comments the
   only HTML by hand, except a diagram's `<picture>` block (light and
   dark images), written by the GUI, its `alt=` edited by hand.  No
@@ -46,13 +46,15 @@ loads this page itself, and notes and comments call it `R.ldr2`.
 * Generated, never edited: `SUMMARY.md`, each `README.md`'s table of
   contents (between the "Auto generated table of contents" comments,
   one level; the pair may be moved anywhere in the page), each
-  `.html`'s [Home] [Up] [Prev] [Next].  Titles come from each page's
-  first heading.  Remade after each save of an editable tree; editor
-  files (`*~`, `#*#`, `.#*`) are skipped.
+  diagram's `.svg`s; and, in the browser, each page's [Home] [Up]
+  [Prev] [Next].  Titles come from each page's first heading.  Remade
+  after each save of an editable tree; editor files (`*~`, `#*#`,
+  `.#*`) are skipped.
 * A collection's owner says in its top `SCHEMA.toml`, under
   `[contents]`, how complete its pages must be: `enable` (false: the
   whole table is off), `missing_only` (the lists leave out what their
-  page links to), and `nag_unlinked`, `nag_missing_readme`, `nag_stub`
+  page links to), `front_list` (false: none in the package's front
+  page), and `nag_unlinked`, `nag_missing_readme`, `nag_stub`
   (a child never linked to, a directory without its page, a page with
   only a title).  Nags are Other issues, marked in the tree from the
   start, shown only to who can edit the collection.

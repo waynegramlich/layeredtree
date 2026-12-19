@@ -1,6 +1,6 @@
 # Check the documents (`T.d~8` #c59): links, names and syntax
 # (`layeredtree.doc_check`), and that the generated files (`SUMMARY.md`,
-# tables of contents, `.html`) are up to date.  The tests fetch
+# tables of contents, drawings) are up to date.  The tests fetch
 # `markdown-it-py` themselves (`layeredtree.packages`).
 #
 # Run only when asked, never on a push (`T.t~5` #q32a, `T.pr~6` #s87).

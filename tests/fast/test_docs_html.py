@@ -1,4 +1,5 @@
-"""Tests for `layeredtree.docs_html`: `SUMMARY.md` and HTML (#c58)."""
+"""Tests for `layeredtree.docs_html`: what is generated, and a page's
+HTML."""
 
 import contextlib
 import io
@@ -54,7 +55,7 @@ class GenerateTest(ScratchDirTest):
         self.write("tools/README.md", "# Tools\n")
         self.write("tools/drill/README.md", "# Drills\n")
         self.write("stock/x.toml", "a = 1\n")
-        files: dict[Path, str] = docs_html.shop_html(self.top)
+        files: dict[Path, str] = docs_html.shop_files(self.top)
         self.assertEqual(
             files[self.top / "SUMMARY.md"].splitlines()[4:],
             [
@@ -64,10 +65,10 @@ class GenerateTest(ScratchDirTest):
                 "  * [Drills](tools/drill/README.md)",
             ],
         )
-        self.assertIn(self.top / "SUMMARY.html", files)
+        self.assertEqual(list(files), [self.top / "SUMMARY.md"])
         (self.top / "README.md").unlink()
         self.assertNotIn(
-            self.top / "SUMMARY.md", docs_html.shop_html(self.top)
+            self.top / "SUMMARY.md", docs_html.shop_files(self.top)
         )
 
     def test_mdbook(self) -> None:
@@ -81,7 +82,7 @@ class GenerateTest(ScratchDirTest):
         shutil.copytree(
             source,
             book / "src",
-            ignore=shutil.ignore_patterns("*.py", "__pycache__", "*.html"),
+            ignore=shutil.ignore_patterns("*.py", "__pycache__"),
         )
         (book / "book.toml").write_text(
             '[book]\ntitle = "easycadcam"\n',
@@ -107,18 +108,23 @@ class GenerateTest(ScratchDirTest):
         self.write("guide/deep/README.md", "# Deep\n")
         self.write("guide/deep/two.md", "# Two\n")
         self.write("_order.toml", 'first = ["guide"]\n')
-        files: dict[Path, str] = docs_html.generate(self.top).files
+        bars: dict[Path, str] = docs_html.navigation(
+            self.top,
+            [
+                (self.top / "README.md", 0),
+                *docs_html.reading_order(self.top, self.top, 0, []),
+            ],
+        )
 
         def nav_bar(name: str) -> str:
-            """Return a page's bar, checked to be there twice."""
-            page: str = files[self.top / name]
-            start: int = page.index('<nav class="bar">')
-            found: str = page[start : page.index("</nav>", start) + 6]
+            """Return a page's bar, checked to be in its HTML twice."""
+            found: str = bars[self.top / name]
+            page: str = docs_html.to_html("# X\n", "X", found, str)
             self.assertEqual(page.count(found), 2, name)
-            return found
+            return found.rstrip("\n")
 
         self.assertEqual(
-            nav_bar("guide/deep/two.html"),
+            nav_bar("guide/deep/two.md"),
             '<nav class="bar"><a href="../../README.html">Home</a> '
             '<a href="README.html">Up</a> '
             '<a href="README.html">Prev</a> '
@@ -129,20 +135,18 @@ class GenerateTest(ScratchDirTest):
             " &rsaquo; Two</span></nav>",
         )
         self.assertEqual(
-            nav_bar("README.html"),
+            nav_bar("README.md"),
             '<nav class="bar"><span class="off">Home</span> '
             '<span class="off">Up</span> '
             '<span class="off">Prev</span> '
             '<a href="guide/README.html">Next</a> '
             '<span class="path">Top</span></nav>',
         )
-        self.assertIn('<a href="README.html">Up</a>', nav_bar("a.html"))
-        self.assertIn('<a href="guide/one.html">Prev</a>', nav_bar("a.html"))
-        self.assertIn('<span class="off">Next</span>', nav_bar("a.html"))
-        self.assertIn(
-            '<a href="README.html">Up</a>', nav_bar("guide/one.html")
-        )
-        self.assertIn("Contents</span>", nav_bar("SUMMARY.html"))
+        self.assertIn('<a href="README.html">Up</a>', nav_bar("a.md"))
+        self.assertIn('<a href="guide/one.html">Prev</a>', nav_bar("a.md"))
+        self.assertIn('<span class="off">Next</span>', nav_bar("a.md"))
+        self.assertIn('<a href="README.html">Up</a>', nav_bar("guide/one.md"))
+        self.assertIn("Contents</span>", nav_bar("SUMMARY.md"))
 
     def test_missing_readme(self) -> None:
         """A directory of pages needs its `README.md`; nothing is made."""
@@ -180,6 +184,13 @@ class GenerateTest(ScratchDirTest):
             self.assertEqual(problems, [])
             self.assertIn(front, docs_html.generate(guide).files)
 
+            # None wanted there (#y56).
+            self.write(
+                "guide/SCHEMA.toml", f"{names}{enabled}front_list = false\n"
+            )
+            self.assertEqual(docs_html.front_listing(guide, problems), {})
+            self.write("guide/SCHEMA.toml", names + enabled)
+
             # One edited by hand is said.
             front.write_text(f"{START}\nMine.\n{END}\n", encoding="utf-8")
             docs_html.front_listing(guide, problems)
@@ -205,7 +216,8 @@ class GenerateTest(ScratchDirTest):
         self.assertEqual(generated.files, {})
 
     def test_html(self) -> None:
-        """Headings get GitHub's anchors; `.md` links become `.html`."""
+        """Headings get GitHub's anchors; each link is the one given for
+        it, an image left as written."""
         page: str = docs_html.to_html(
             "# Notes\n"
             "## Notes\n"
@@ -217,15 +229,17 @@ class GenerateTest(ScratchDirTest):
             "|---|---|\n"
             "| 1 | 2 |\n",
             "Notes & More",
+            "",
+            lambda target: f"to:{target}",
         )
         for wanted in (
             '<h1 id="notes">',
             '<h2 id="notes-1">',
             '<h2 id="speeds--feeds">',
-            'href="other.html#x"',
-            'href="sub/README.html"',
-            'href="#notes-1"',
-            'href="https://example.com/x.md"',
+            'href="to:other.md#x"',
+            'href="to:sub/README.md"',
+            'href="to:#notes-1"',
+            'href="to:https://example.com/x.md"',
             'src="x.svg"',
             "<td>2</td>",
             "<title>Notes &amp; More</title>",
@@ -239,37 +253,24 @@ class GenerateTest(ScratchDirTest):
         self.write("one.md", "# One\n")
         with contextlib.redirect_stdout(io.StringIO()) as printed:
             self.assertEqual(docs_html.main([str(self.top)]), 0)
-        self.assertIn("SUMMARY.html", printed.getvalue())
+        self.assertIn("SUMMARY.md", printed.getvalue())
+        self.assertEqual(list(self.top.rglob("*.html")), [])
         generated: docs_html.Generated = docs_html.generate(self.top)
         self.assertEqual(docs_html.stale(generated), [])
         self.write("two.md", "# Two\n")
         self.write("one.md", "# One, changed\n")
         self.assertEqual(
             docs_html.stale(docs_html.generate(self.top)),
-            [
-                self.top / "README.html",
-                self.top / "README.md",
-                self.top / "SUMMARY.html",
-                self.top / "SUMMARY.md",
-                self.top / "one.html",
-                self.top / "two.html",
-            ],
+            [self.top / "README.md", self.top / "SUMMARY.md"],
         )
 
-        # A new order changes the lists and bars, not the pages.
+        # A new order changes the lists, not the pages.
         with contextlib.redirect_stdout(io.StringIO()):
             docs_html.main([str(self.top)])
         self.write("_order.toml", 'first = ["two.md"]\n')
         self.assertEqual(
             docs_html.stale(docs_html.generate(self.top)),
-            [
-                self.top / "README.html",
-                self.top / "README.md",
-                self.top / "SUMMARY.html",
-                self.top / "SUMMARY.md",
-                self.top / "one.html",
-                self.top / "two.html",
-            ],
+            [self.top / "README.md", self.top / "SUMMARY.md"],
         )
 
     def test_diagram(self) -> None:
@@ -306,20 +307,20 @@ class GenerateTest(ScratchDirTest):
         )
 
 
-class ShopHtmlTest(ScratchDirTest):
-    """A shop's pages get their `.html` (#c65)."""
+class RefreshShopTest(ScratchDirTest):
+    """A shop's generated files made again at the GUI's start (#c65)."""
 
     def test_refresh(self) -> None:
-        """Written when out of date; hidden and editors' files left."""
-        self.write("shop.toml", 'name = "Home"\n')
+        """Written when out of date; a page is left as written, with no
+        `.html` beside it, and hidden files are left."""
+        self.write("README.md", "# Home\n")
+        self.write("tools/README.md", "# Tools\n")
         self.write("tools/a.md", "# A\n\n[b](b.md)\n")
-        self.write("tools/a.md~", "# Old\n")
-        self.write(".git/x.md", "# X\n")
+        self.write(".git/README.md", "# X\n")
         self.assertEqual(
-            docs_html.refresh_shop(self.top), [self.top / "tools/a.html"]
+            docs_html.refresh_shop(self.top), [self.top / "SUMMARY.md"]
         )
-        html: str = (self.top / "tools/a.html").read_text(encoding="utf-8")
-        self.assertIn('href="b.html"', html)
+        self.assertEqual(list(self.top.rglob("*.html")), [])
         self.assertEqual(docs_html.refresh_shop(self.top), [])
 
 
@@ -336,10 +337,13 @@ class RefreshPagesTest(ScratchDirTest):
         written: list[Path]
         problems: list[str]
 
-        # Never generated (no `README.html`): left alone (#s27).
+        # Never generated (no `SUMMARY.md`, or one written by hand):
+        # left alone (#s27).
         self.assertEqual(docs_html.refresh_pages([self.top]), ([], []))
         self.assertFalse((self.top / "SUMMARY.md").exists())
-        self.write("README.html", "")
+        self.write("SUMMARY.md", "# My book\n\n* [A](a.md)\n")
+        self.assertEqual(docs_html.refresh_pages([self.top]), ([], []))
+        self.write("SUMMARY.md", docs_html.GENERATED)
         written, problems = docs_html.refresh_pages([self.top])
         self.assertEqual(problems, [])
         self.assertIn(self.top / "README.md", written)

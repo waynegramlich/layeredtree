@@ -88,9 +88,9 @@ class DocIconTest(ActingTest):
         return item.data(0, DOC_ROLE)
 
     def test_states(self) -> None:
-        """Each shop item's icon: its page, written, whose; the
-        shop's pages' `.html` made at the start (#c65)."""
-        self.assertTrue((self.own.parent / "README.html").is_file())
+        """Each shop item's icon: its page, written, whose; no
+        `.html` is made beside it (`T.d~3` #y49)."""
+        self.assertFalse((self.own.parent / "README.html").exists())
         self.assertEqual(
             self.state(self.own),
             PageState(self.own.parent / "README.md", True, False),

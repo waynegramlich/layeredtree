@@ -4,11 +4,9 @@ from one source's pages to another's (`T.d~3` #S1, #S2)."""
 import tempfile
 import unittest
 from pathlib import Path
-from unittest import mock
 
 from layeredtree import (
     doc_check,
-    docs_html,
     neighbor_links,
     neighbor_pages,
 )
@@ -200,16 +198,6 @@ class PagesTest(unittest.TestCase):
                 (7, f"`{URL}/e.md`: no such file"),
             ],
         )
-
-    def test_html(self) -> None:
-        """The HTML made beside a page holds the long address; a link
-        inside the source is made `.html` as before."""
-        self.page.write_text("# P\n\n[a](/LT/a.md) [b](../README.md)\n")
-        with mock.patch.object(docs_html, "TOPS", (self.mine,)):
-            files: dict[Path, str] = docs_html.shop_html(self.mine)
-        page: str = files[self.page.with_suffix(".html")]
-        self.assertIn(f'href="{URL}/a.md"', page)
-        self.assertIn('href="../README.html"', page)
 
 
 if __name__ == "__main__":

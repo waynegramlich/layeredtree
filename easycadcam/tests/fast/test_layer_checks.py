@@ -264,26 +264,27 @@ class ChecksTest(unittest.TestCase):
             "No `SCHEMA.toml`", [each[2] for each in self.found([layer])]
         )
 
-    def test_stale_html(self) -> None:
-        """A shop page whose `.html` is out of date; one up to date."""
+    def test_stale_files(self) -> None:
+        """A shop's `SUMMARY.md` out of date; one up to date."""
         layer: Layer = self.plain()
         (layer.root / "shop.toml").write_text(
             'kind = "shop"\n', encoding="utf-8"
         )
+        (layer.root / "README.md").write_text("# Shop\n", encoding="utf-8")
         (layer.root / "tools").mkdir()
         (layer.root / "tools/README.md").write_text(
             "# Tools\n", encoding="utf-8"
         )
         path: Path
         text: str
-        for path, text in docs_html.shop_html(layer.root).items():
+        for path, text in docs_html.shop_files(layer.root).items():
             path.write_text(text, encoding="utf-8")
         self.assertNotIn("Stale", [item[2] for item in self.found([layer])])
         (layer.root / "tools/README.md").write_text(
-            "# Tools\n\nChanged.\n", encoding="utf-8"
+            "# Tools, changed\n", encoding="utf-8"
         )
         found: list[tuple[str, str, str]] = self.found([layer])
-        self.assertIn(("tools/README.html", "Other", "Stale"), found)
+        self.assertIn(("SUMMARY.md", "Other", "Stale"), found)
 
         # A diagram's `.svg` too (`T.ge~4` #m56).
         place: Path = layer.root / "tools" / "_diagrams"

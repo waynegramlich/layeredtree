@@ -16,3 +16,7 @@
   * [Design Rules](building/design_rules.md)
   * [Documentation Rules](building/documentation_rules.md)
   * [Testing Rules](building/testing_rules.md)
+* [Preferences Tab](preferences_tab.md)
+* [Sources Tab](sources_tab.md)
+* [Tree Tab](tree_tab.md)
+* [View Tab](view_tab.md)

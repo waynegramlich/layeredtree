@@ -135,7 +135,7 @@ one of very few ways, and within a way, every tab alike.
     Workspace tab glued at the left, dragged between windows or onto
     the desktop.
   * One open, every other row of tabs (the Workspace tab's
-    [Sources] [Views] [Tree] [Preferences], a drawing editor's modes,
+    [Tree] [Sources] [Views] [Preferences], a drawing editor's modes,
     a panel's [Fields] [Diagram]): exactly one tab is open, a click
     on another opens it instead, and a click on the open one (green)
     does nothing, quietly, its hover text saying why.
@@ -157,7 +157,7 @@ one of very few ways, and within a way, every tab alike.
 (Added by Claude, 2026-12-18, `T.was~7` #w75-#w86.)
 
 * Every window's leftmost tab is the Workspace tab: what the tree
-  shows, one section to a sub-tab, [Sources] [Views] [Tree]
+  shows, one section to a sub-tab, [Tree] [Sources] [Views]
   [Preferences].  Each sub-tab carries only its own controls (Search
   and the new-node buttons with [Tree]; [Add Tree] and [Add Source]
   with [Sources]).
@@ -165,8 +165,10 @@ one of very few ways, and within a way, every tab alike.
 * Each window remembers its open sub-tab, and each sub-tab its
   scroll position and open nodes, across runs, in the changing state
   beside the workspace, never in the workspace file.  The first run
-  opens [Tree], or [Sources] when a source waits to be followed or
-  is missing.
+  opens [Tree]; when a source waits to be followed or is missing, the
+  message line says to see [Sources].
+* The first run's window is half the screen wide and most of it tall,
+  the Workspace tab and the Preview equally wide.
 * A sub-tab of an application's own comes only when an application
   needs one.
 

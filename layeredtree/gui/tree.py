@@ -565,18 +565,18 @@ RULE_PATH: Path = Path("/(rule)")
 # Class `WorkspaceTab`:
 class WorkspaceTab(StrEnum):
     """The workspace tab's sub-tabs, in their first order (`T.was~7`
-    #w75); each but Preferences shows one top section alone.
+    #w75, #y51); each but Preferences shows one top section alone.
 
     Attributes:
+    * `TREE`: What the enabled sources hold.
     * `SOURCES`: The sources, a switch each.
     * `VIEWS`: The views, filters and marks.
-    * `TREE`: What the enabled sources hold.
     * `PREFERENCES`: The person's preferences.
     """
 
+    TREE = "Tree"
     SOURCES = "Sources"
     VIEWS = "Views"
-    TREE = "Tree"
     PREFERENCES = "Preferences"
 
 

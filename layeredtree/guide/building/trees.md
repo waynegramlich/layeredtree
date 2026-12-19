@@ -49,4 +49,5 @@ a directory, or a `git` URL to follow.
 The checker (`python3 -m PROGRAM check_sources`) looks over every
 source and reports what it finds as
 issues on the nodes, never fixing anything: bad names, unreadable
-files, a missing page, a stale `.html`, a diagram no page shows.
+files, a missing page, a stale `SUMMARY.md` or drawing,
+a diagram no page shows.

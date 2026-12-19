@@ -3914,7 +3914,7 @@ class TreeWatcher(QFileSystemWatcher):
         self.timer.start()
 
     def reload(self) -> None:
-        """Make the editable pages' contents, `SUMMARY.md` and `.html`
+        """Make the editable pages' contents, `SUMMARY.md` and drawings
         again (`T.ge~4` #s30), then read the trees again (`follow()`
         then watches them).  What is written is a change of its own,
         read once more, when nothing is left to write."""

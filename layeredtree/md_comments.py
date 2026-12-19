@@ -3,7 +3,7 @@
 
 Qt's Markdown reader drops only the first line of a comment written
 over several lines, and shows the rest as text.  The comments are
-found by `markdown-it`, the parser that makes the `.html`, so the
+found by `markdown-it`, the parser that makes a page HTML, so the
 GUI's pages agree with it and with GitHub.
 """
 

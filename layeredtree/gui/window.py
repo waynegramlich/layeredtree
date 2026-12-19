@@ -280,6 +280,11 @@ STOP_ROOM: int = 2 * 10 + 2 * 3 + 6
 WIDTH: int = 720
 HEIGHT: int = 480
 
+# The very first window's share of the screen, no layout kept (#y50);
+# never less than a new window's size.
+FIRST_WIDTH: float = 0.5
+FIRST_HEIGHT: float = 0.9
+
 
 # The most of the window's width the tree takes when it is fitted to
 # its labels (#22); the user can drag it wider.
@@ -779,7 +784,8 @@ def close_rows() -> None:
 
 # Function `restore_layout()`:
 def restore_layout(first: "Window") -> None:
-    """Bring back the layout kept for the shop, if any (#186, #187).
+    """Bring back the layout kept for the shop (#186, #187); with none,
+    give the first window its first look (#y50).
 
     Arguments:
     * `first` (`Window`): The first row, made at start; the others
@@ -789,6 +795,8 @@ def restore_layout(first: "Window") -> None:
     if not model.keep_layout or model.shop is None:
         return
     rows: list[dict[str, object]] = read_layout(model.shop)
+    if not rows:
+        first.first_look()
     index: int
     row: dict[str, object]
     for index, row in enumerate(rows):
@@ -1319,10 +1327,30 @@ class Window(QWidget):
         self.sub_tab_shown(name, keep_left=False)
 
     def first_sub_tab(self) -> None:
-        """With no layout kept, open [Sources] when a source waits for
-        [Follow] or is missing, else stay on [Tree] (`T.was~7` #w80)."""
+        """Stay on [Tree], and say when a source waits for [Follow] or
+        is missing (`T.was~7` #w80, #y51)."""
         if self.model.missing or self.model.undecided():
-            self.open_sub_tab(WorkspaceTab.SOURCES)
+            self.model.say(
+                "A source is missing or waits for an answer: see [Sources]."
+            )
+
+    def first_look(self) -> None:
+        """Lay out the very first window, no layout kept: half the
+        screen wide and most of it tall (#y50), its open views equally
+        wide (#y52), the keyboard in the tree (#y51)."""
+        room: QSize = self.screen().availableGeometry().size()
+        self.resize(
+            max(WIDTH, int(room.width() * FIRST_WIDTH)),
+            max(HEIGHT, int(room.height() * FIRST_HEIGHT)),
+        )
+        opened: int = sum(1 for tab in self.tab_holder.tabs if tab.eye)
+        each: int = self.width() // max(1, opened)
+        sizes: list[int] = [
+            each if tab.eye else 0 for tab in self.tab_holder.tabs
+        ]
+        self.wanted = sizes
+        self.splitter.setSizes(sizes)
+        self.tree.setFocus()
 
     def open_start_page(self) -> None:
         """Open the Guide's tab with the guide, at every start while the

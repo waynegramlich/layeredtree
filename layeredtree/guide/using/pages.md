@@ -18,7 +18,7 @@ The directory typicall contains:
 
 Every node may have a page: its directory's `README.md`, written in
 Markdown.  The same page is read in the GUI, on GitHub, and in any
-browser (a `.html` is made besides each `.md`).
+browser ([Open in Browser], while the GUI runs).
 
 <picture>
 <!-- Written from ![LABEL](pages.svg): edit only alt="..." -->

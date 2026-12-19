@@ -1,4 +1,4 @@
-"""Tests for `layeredtree.docs_html`: `SUMMARY.md` and HTML (#c58)."""
+"""Tests for `layeredtree.docs_html`: what is generated."""
 
 
 # Its set-up is also in `layeredtree`'s `test_docs_html`, which these tests
@@ -7,6 +7,7 @@
 
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from layeredtree import doc_contents, docs_html
 
@@ -35,17 +36,17 @@ class GenerateTest(ScratchDirTest):
         self.assertNotIn("Kind", files[self.top / "README.md"])
 
 
-class ShopHtmlTest(ScratchDirTest):
-    """A shop's pages get their `.html` (#c65)."""
+class RefreshShopTest(ScratchDirTest):
+    """A shop's generated files made again (#c65)."""
 
     def test_example_shop_left_alone(self) -> None:
-        """The example shop's pages are the package's, with bars: a
-        shop's refresh leaves them (`T.d~8` #L3)."""
-        page: Path = EXAMPLE_SHOP / "machines" / "README.html"
-        before: str = page.read_text(encoding="utf-8")
-        self.assertIn('<nav class="bar">', before)
-        self.assertEqual(docs_html.refresh_shop(EXAMPLE_SHOP), [])
-        self.assertEqual(page.read_text(encoding="utf-8"), before)
+        """The example shop's pages are the package's: a shop's refresh
+        leaves them (`T.d~8` #L3), even when one is out of date."""
+        with mock.patch.object(
+            docs_html, "shop_files", return_value={self.top / "x.md": "x"}
+        ):
+            self.assertEqual(docs_html.refresh_shop(EXAMPLE_SHOP), [])
+        self.assertFalse((self.top / "x.md").exists())
 
 
 class ShippedTest(unittest.TestCase):

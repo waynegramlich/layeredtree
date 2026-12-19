@@ -4,7 +4,7 @@ hooked into the generic checker (`overlay/checks.py`, #i25).
 Important: a file the reader refuses or can not read, a tool with no
 template, an origin gone, notes in a shop, a note whose page is gone
 (orphaned).  Other: a detached note, `tools/` or `tooling/` with no
-`SCHEMA.toml`, a stale `.html`; Internal: a node with no
+`SCHEMA.toml`, a stale generated file; Internal: a node with no
 `README.md`.  (Spelling waits for a dictionary, #i29.)
 """
 
@@ -434,10 +434,10 @@ def no_schema(layer: Layer, _layers: Sequence[Layer]) -> list[Issue]:
     return report.issues
 
 
-# Function `stale_html()`:
-def stale_html(layer: Layer, _layers: Sequence[Layer]) -> list[Issue]:
-    """Check that every generated `.html` (and the package's tables of
-    contents) is up to date with its `.md`.
+# Function `stale_files()`:
+def stale_files(layer: Layer, _layers: Sequence[Layer]) -> list[Issue]:
+    """Check that every generated file (`SUMMARY.md`, drawings, and the
+    package's tables of contents) is up to date.
 
     Arguments:
     * `layer` (`Layer`): The layer.
@@ -454,7 +454,7 @@ def stale_html(layer: Layer, _layers: Sequence[Layer]) -> list[Issue]:
     if root in {top.resolve() for top in docs_html.TOPS}:
         generated = docs_html.generate(layer.root)
     elif is_shop(layer):
-        generated = docs_html.Generated(docs_html.shop_html(layer.root), ())
+        generated = docs_html.Generated(docs_html.shop_files(layer.root), ())
     else:
         return report.issues
     path: Path
@@ -462,7 +462,7 @@ def stale_html(layer: Layer, _layers: Sequence[Layer]) -> list[Issue]:
         report.other(
             node_of(layer, path.as_posix()),
             "Stale: regenerate with `python3 -m "
-            f"{places.PROGRAM_NAME}.docs_html`.",
+            f"{places.PROGRAM_NAME} docs_html`.",
         )
     return report.issues
 
@@ -477,5 +477,5 @@ CHECKS: tuple[Check, ...] = (
     note_pages,
     missing_readme,
     no_schema,
-    stale_html,
+    stale_files,
 )

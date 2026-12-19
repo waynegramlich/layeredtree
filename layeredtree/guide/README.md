@@ -8,6 +8,10 @@ Table of Contents:
 
 * [Layered Tree Concepts](using/README.md) (3 pages)
 * [Building Trees](building/README.md) (7 pages)
+* [Preferences Tab](preferences_tab.md)
+* [Sources Tab](sources_tab.md)
+* [Tree Tab](tree_tab.md)
+* [View Tab](view_tab.md)
 
-<!-- Fingerprint: 44ecfb37 -->
+<!-- Fingerprint: d768a428 -->
 <!-- Auto generated table of contents ends here. -->

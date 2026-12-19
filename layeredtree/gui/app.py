@@ -471,11 +471,12 @@ class App:  # pylint: disable=too-many-instance-attributes,too-many-public-metho
         self.refresh_pages()
 
     def refresh_pages(self) -> list[Path]:
-        """Write the out-of-date `.html` of one's own shops' pages
-        (`T.d~8` #c65); a problem is said on the top line.
+        """Write the out-of-date generated files of one's own shops
+        (`SUMMARY.md`, drawings; `T.d~8` #c65); a problem is said on the
+        top line.
 
         Returns:
-        * (`list[Path]`): The `.html` files written.
+        * (`list[Path]`): The files written.
         """
         written: list[Path] = []
         place: Path

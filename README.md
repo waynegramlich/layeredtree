@@ -2,46 +2,40 @@
 
 # Layered Trees
 
-"What are layered trees?" and "Why should I care?"  You should care because you
-are probably running a program that is using Layered Trees.  Layered Trees
-allow you to view multiple file collections on your computer and present them
-as a single tree like collection of data that is viewable on your computer
-screen.
+Layered Trees (now a lousy name) provides a GUI (Graphical User Interface) for
+managing a user workspace.  The Layered Trees GUI has the following:
 
-To learn how it all works, read [the guide](layeredtree/guide/README.md): its
-table of contents lists every page.
+* [Windows](layeredtree/guide/windows.md):
+  While starting with one window, it is very easy to create additional windows.
+  All can be independently moved, resized, closed and reopened.  Each window
+  contains one or horizontal *window tabs*.
 
-<!-- Auto generated table of contents starts here. -->
+* [Window Tabs](layeredtree/guide/sources_tab.md):
 
-* [Layered Tree Concepts](layeredtree/guide/using/README.md) (3 pages)
-* [Building Trees](layeredtree/guide/building/README.md) (7 pages)
+one or more horizontal window tabs that can be rearranged by simply
+  dragging them horizontally in the same window, or dragged to another window.
+  A new window is created by dragging the tab from the window an dropping it
+  onto the background.
 
-<!-- Fingerprint: 52690d92 -->
-<!-- Auto generated table of contents ends here. -->
 
-<!-- Wayne: 2026-12-14: I shortened it down to just 1 paragraph and a table
-of contents.
+  Every window has 
 
-(Drafted by Claude, 2026-12-11, `T.ge~4` #S6; the user's to rewrite.)
-
-*layeredtree* is a way of keeping, and looking at, many kinds of
-data.  Three ideas carry it:
-
-1. **Data is kept in separate hierarchical trees.**  Each tree is a
-   directory with its files: your own, ones you follow, ones a
-   program ships.  Each can be under version control on its own.
-2. **The trees stay separate.**  Nothing is merged or copied on
-   disk; the GUI shows one tree-like view of selected parts of each.
-3. **Views change how it is shown.**  A view picks what to show and
-   what to leave out, without touching a file.
-
-The guide has two levels:
-
-* [Using the Trees](layeredtree/using/README.md): working with trees, views and
-  pages that already exist.
-* [Building Trees](layeredtree/building/README.md): making and managing new
-  trees and sources, with their schemas and filters.
-
-This guide is written with *layeredtree*'s own tools: its pages are
-Markdown, its diagrams drawn in the diagram editor.
--->
+  Each source is essentially a directory (equivalent to a Windows folder) and
+  various content therein.  The Sources Tab lists all of sources that are
+  accessible by the user workspace.  Each source can be individually
+  enabled and disabled.  Only enabled sources are shown in the tree tab.
+* [Views Tab](layeredtree/guide/view_tab.md):
+  The View Tab basically allows the user to select what information is to be shown
+  in the unified tree.  Only one view can be enabled at a time.
+* [Tree Tab](layeredtree/guide/tree_tab.md):
+  The Tree Tab presents all of the contents of enabled sources as a single merged
+  hierarchical tree.  Each entry in the tree provides a name and some
+  parenthetical information.  If two or more sources have the same name, the
+  parenthetical information includes the which source it came from to disambiguate.
+  When you click on a tree node, the relevant content is shown in another window
+  tab.
+* [Views Tab](layeredtree/guide/view_tab.md):
+  The View Tab basically allows the user to select what information is to be shown
+  in the unified tree.  Only one view can be enabled at a time.
+* [Preferences Tab](layeredtree/guide/preferences_tab.md):
+  This tab specifies user preferences (e.g. preferred text editor, etc.)

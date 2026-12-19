@@ -132,7 +132,7 @@ slant = 0.0
 inside = "P2"
 
 [[labels]]
-text = "README.html"
+text = "Your browser"
 at = [17.0, 5.0]
 height = 0.6
 color = "#000000"

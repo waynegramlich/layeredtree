@@ -82,15 +82,13 @@ HTML_TAG: re.Pattern[str] = re.compile(
     r"</?[A-Za-z][A-Za-z0-9-]*(\s[^>]*)?/?>"
 )
 
-# A good name (#a73), and the names allowed capitals: the two pages
-# and their HTML, and the framework's own files (`T.g~6` #k21).
+# A good name (#a73), and the names allowed capitals: the two pages,
+# and the framework's own files (`T.g~6` #k21).
 GOOD_NAME: re.Pattern[str] = re.compile(r"^[a-z0-9_][a-z0-9_.]*$")
 CAPITALIZED: frozenset[str] = frozenset(
     (
         "README.md",
         "SUMMARY.md",
-        "README.html",
-        "SUMMARY.html",
         SCHEMA_FILE,
         SOURCE_FILE,
     )

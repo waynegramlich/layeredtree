@@ -30,8 +30,8 @@
 [faster_whisper]
 "faster-whisper>=1.1" = []
 
-# The documents' HTML copies (`T.d~8` #c58), `python3 -m
-# layeredtree.docs_html`.
+# The pages made HTML as a browser reads them (`doc_server`), and
+# their checks.
 
 # Test coverage (`T.t~5` #S1): `python3 -m layeredtree.example
 # coverage`; `coverage.py` uses `sys.monitoring`, far cheaper than

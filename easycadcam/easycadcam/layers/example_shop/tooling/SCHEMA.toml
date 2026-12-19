@@ -58,10 +58,6 @@ type = "template"
 role = "page"
 
 [[child]]
-glob = "*/README.html"
-type = "template"
-
-[[child]]
 glob = "*/instances/"
 type = "template"
 label = "tooling"

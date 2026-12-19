@@ -48,7 +48,7 @@ class TemplateIdTest(ScratchDirTest):
         shutil.copytree(
             EXAMPLE_SHOP,
             self.shop,
-            ignore=shutil.ignore_patterns("*.html", "__pycache__"),
+            ignore=shutil.ignore_patterns("__pycache__"),
         )
         old: Path = self.shop / "tools" / "drill"
         self.template: Path = old.with_name("drill_2")

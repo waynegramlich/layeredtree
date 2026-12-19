@@ -41,12 +41,14 @@ format "1.1", #k64; `own_attributes()`).  Problems are listed, never
 raised: the checker reports them.
 
 The schema at a collection's top may say how complete its pages must
-be (`T.d~3` #u93, #u97), a key left out being false:
+be (`T.d~3` #u93, #u97), a key left out being false (`front_list`:
+true):
 
 ```toml
 [contents]
 enable = true              # false: this whole table is off
 missing_only = true        # list only what the page does not link to
+front_list = false         # no list in the package's front page
 nag_unlinked = true        # a child its parent's page never links to
 nag_missing_readme = true  # a directory with pages but no README.md
 nag_stub = true            # a page with a title and nothing else
@@ -185,6 +187,8 @@ class Contents:
     * `enable` (`bool`): False turns the whole table off (#u98).
     * `missing_only` (`bool`): A page's table of contents leaves out
       what the page's own text links to.
+    * `front_list` (`bool`): False leaves the front page, outside the
+      collection, without a list of the collection's pages (#y56).
     * `nag_unlinked` (`bool`): Report a child its parent's page never
       links to.
     * `nag_missing_readme` (`bool`): Report a directory with pages
@@ -192,13 +196,14 @@ class Contents:
     * `nag_stub` (`bool`): Report a page with nothing but a title.
 
     Constructor:
-    * `Contents(enable, missing_only, nag_unlinked,
+    * `Contents(enable, missing_only, front_list, nag_unlinked,
       nag_missing_readme, nag_stub)`
     """
 
     # Constructor arguments:
     enable: bool = field(default=False)
     missing_only: bool = field(default=False)
+    front_list: bool = field(default=True)
     nag_unlinked: bool = field(default=False)
     nag_missing_readme: bool = field(default=False)
     nag_stub: bool = field(default=False)

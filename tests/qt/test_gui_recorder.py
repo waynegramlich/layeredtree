@@ -596,8 +596,8 @@ class RecordedGuiTest(unittest.TestCase):
                 {
                     "area": area,
                     "field": "tabs",
-                    "from": ["Sources", "Views", "Tree", "Preferences"],
-                    "to": ["Views", "Sources", "Tree", "Preferences"],
+                    "from": ["Tree", "Sources", "Views", "Preferences"],
+                    "to": ["Views", "Tree", "Sources", "Preferences"],
                 }
             ],
         )
@@ -614,7 +614,7 @@ class RecordedGuiTest(unittest.TestCase):
 
         # Put back as it began.
         window_exposed.workspace_tab_choose("Views", False)
-        window_exposed.workspace_tab_move(["Views"], 2)
+        window_exposed.workspace_tab_move(["Views"], 3)
         told: list[str] = window_exposed.replay(str(self.path))
         self.assertEqual(len(told), 3, told)
         self.assertTrue(
@@ -622,8 +622,8 @@ class RecordedGuiTest(unittest.TestCase):
         )
 
         # Now [Views] is chosen already.
-        window_exposed.workspace_tab_move(["Views"], 2)
-        self.assertTrue(row.strip.chosen[1])
+        window_exposed.workspace_tab_move(["Views"], 3)
+        self.assertTrue(row.strip.chosen[2])
         with mock.patch.object(window_exposed, "REPLAY_WAIT_MS", 0):
             told = window_exposed.replay(str(self.path))
         self.assertEqual(len(told), 3, told)
