@@ -31,6 +31,11 @@ How Claude Works Here; the rules `R.ldr2`, `R.ltr`.
   trees?" (#y36, #y37); notes are never served (#y38); a fixed port
   (#y40); no `serve_docs` command (#y41).  Replaced by what was built:
   #y35, #y42-#y48.
+* Checked 2026-12-19: every group and release check of both parts (only
+  #w70, #q46 and `lcnc` as before); EZ's 29 addresses followed, none
+  broken; the pages in Chromium (headless).  Not yet tried: the user's
+  own Firefox, and Windows.  The new code mutation-checked; what
+  survives changes nothing a reader sees.
 * Open:
   * #y49 are the committed `.html` files still needed?  Their only use
     is now reading without the GUI; Claude recommends dropping them
